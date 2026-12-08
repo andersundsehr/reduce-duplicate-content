@@ -11,15 +11,25 @@ jobs:
       matrix:
         include:
           - php: '8.2'
-            typo3: '13'
+            typo3: '13.4'
           - php: '8.3'
-            typo3: '13'
+            typo3: '13.4'
           - php: '8.4'
-            typo3: '13'
+            typo3: '13.4'
           - php: '8.5'
-            typo3: '13'
+            typo3: '13.4'
           - php: '8.6'
-            typo3: '13'
+            typo3: '13.4'
+          - php: '8.2'
+            typo3: '14.3'
+          - php: '8.3'
+            typo3: '14.3'
+          - php: '8.4'
+            typo3: '14.3'
+          - php: '8.5'
+            typo3: '14.3'
+          - php: '8.6'
+            typo3: '14.3'
     steps:
       - name: Setup PHP with PECL extension
         uses: shivammathur/setup-php@v2
@@ -32,5 +42,5 @@ jobs:
           key: ${{ runner.os }}-${{ matrix.php }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: |
             ${{ runner.os }}-${{ matrix.php }}-composer-
-      - run: composer require typo3/minimal="^${{ matrix.typo3 }}.4" --dev --with-all-dependencies --no-interaction --no-progress
+      - run: composer require typo3/minimal="^${{ matrix.typo3 }}" --dev --with-all-dependencies --no-interaction --no-progress
       - run: ./vendor/bin/grumphp run --ansi
